@@ -41,15 +41,15 @@ export default function DashboardPage() {
       </div>
 
       {/* KPI Summary Grid */}
-      <div className="grid gap-4 grid-cols-2 lg:grid-cols-5">
-        <Card className="col-span-2 lg:col-span-1 overflow-hidden border-primary/20">
+      <div className="grid gap-3 sm:gap-4 grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
+        <Card className="col-span-2 md:col-span-4 lg:col-span-1 overflow-hidden border-primary/20">
           <div className="bg-brand-gradient p-4 text-white h-full">
             <p className="text-xs font-medium text-white/80">Current average</p>
-            <p className="mt-1.5 text-2xl font-semibold tracking-tight tabular-nums text-[#22D3EE]">
+            <p className="mt-1.5 text-2xl font-semibold tracking-tight tabular-nums text-white">
               {hydrated ? overview.currentAverageFormatted : "—"}
-              <span className="text-sm font-normal text-white/70">/30</span>
+              <span className="text-sm font-normal text-white/75">/30</span>
             </p>
-            <p className="mt-1 text-[11px] text-white/75">
+            <p className="mt-1 text-[11px] text-white/80">
               {overview.provisionalCount > 0
                 ? `Includes ${overview.provisionalCount} provisional`
                 : overview.includedCount > 0
@@ -104,9 +104,9 @@ export default function DashboardPage() {
       </div>
 
       {/* Main two-column area */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        <Card className="lg:col-span-7">
-          <CardHeader className="flex flex-row items-center justify-between gap-2">
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-12">
+        <Card className="min-w-0 lg:col-span-7">
+          <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
             <div>
               <CardTitle>Subject scores vs target</CardTitle>
               <CardDescription>
@@ -188,8 +188,8 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-5">
-          <CardHeader className="flex flex-row items-center justify-between gap-2">
+        <Card className="min-w-0 lg:col-span-5">
+          <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
             <div>
               <CardTitle>Recent calculations</CardTitle>
               <CardDescription>Saved explicitly from the calculator.</CardDescription>

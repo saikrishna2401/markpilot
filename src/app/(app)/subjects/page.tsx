@@ -148,7 +148,7 @@ export default function SubjectsPage() {
             Add unlimited subjects, enter Mid-1 and Mid-2 marks, and track each target locally.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex shrink-0 flex-wrap gap-2">
           <Button variant="secondary" onClick={() => setBulkOpen(true)}>
             <ListPlus className="h-4 w-4" aria-hidden="true" />
             Bulk add
@@ -234,8 +234,8 @@ export default function SubjectsPage() {
         />
       ) : (
         <>
-          {/* Desktop compact table */}
-          <Card className="hidden md:block overflow-hidden">
+          {/* Desktop full table (1280px+ so all 7 columns fit comfortably without clipping) */}
+          <Card className="hidden xl:block overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-border bg-surface-muted/70 text-xs font-medium text-ink-muted">
@@ -325,10 +325,10 @@ export default function SubjectsPage() {
             </div>
           </Card>
 
-          {/* Mobile cards */}
-          <div className="space-y-3 md:hidden">
+          {/* Mobile & tablet/compact-laptop card grid (1 col mobile, 2 cols tablet & 1024px) */}
+          <div className="grid gap-3 md:grid-cols-2 xl:hidden">
             {filtered.map((s) => (
-              <Card key={s.id} className="p-4 space-y-3">
+              <Card key={s.id} className="flex flex-col p-4 gap-3">
                 <div className="flex items-start justify-between gap-2">
                   <Link
                     href={`/subjects/detail/?id=${encodeURIComponent(s.id)}`}
@@ -356,7 +356,7 @@ export default function SubjectsPage() {
                     <p className="font-semibold text-ink">{formatScore(s.targetScore)}/30</p>
                   </div>
                 </div>
-                <div className="flex items-center justify-between border-t border-border pt-3">
+                <div className="mt-auto flex items-center justify-between border-t border-border pt-3">
                   <Link
                     href={`/subjects/detail/?id=${encodeURIComponent(s.id)}`}
                     className="inline-flex min-h-[40px] items-center rounded-lg bg-primary-tint px-3 text-xs font-medium text-primary"

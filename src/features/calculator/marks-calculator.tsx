@@ -496,7 +496,7 @@ export function MarksCalculator({
               setSaveMessage(null);
             }}
             className={cn(
-              "flex-1 sm:flex-initial min-h-[40px] rounded-md px-4 text-sm font-medium transition-colors cursor-pointer",
+              "flex-1 sm:flex-initial min-h-[40px] whitespace-nowrap rounded-md px-2.5 sm:px-4 text-xs sm:text-sm font-medium transition-colors cursor-pointer",
               mode === "known-mid1"
                 ? "bg-surface text-ink shadow-xs"
                 : "text-ink-muted hover:text-ink",
@@ -515,7 +515,7 @@ export function MarksCalculator({
               setSaveMessage(null);
             }}
             className={cn(
-              "flex-1 sm:flex-initial min-h-[40px] rounded-md px-4 text-sm font-medium transition-colors cursor-pointer",
+              "flex-1 sm:flex-initial min-h-[40px] whitespace-nowrap rounded-md px-2.5 sm:px-4 text-xs sm:text-sm font-medium transition-colors cursor-pointer",
               mode === "target-only"
                 ? "bg-surface text-ink shadow-xs"
                 : "text-ink-muted hover:text-ink",
@@ -567,11 +567,11 @@ export function MarksCalculator({
         </div>
       )}
 
-      {/* Side-by-side layout on wide screens, stacked on mobile */}
-      <div className="grid gap-6 lg:grid-cols-12 items-start">
+      {/* Side-by-side layout on wide screens, stacked on mobile & tablet */}
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-12 items-start">
         {/* Input panel */}
-        <Card className="lg:col-span-5">
-          <CardContent className="p-5 space-y-5">
+        <Card className="min-w-0 lg:col-span-5">
+          <CardContent className="p-4 sm:p-5 space-y-5">
             {canSave && subjects.length > 0 && (
               <div className="space-y-1.5">
                 <Label htmlFor="calc-subject">Subject (optional)</Label>
@@ -597,7 +597,7 @@ export function MarksCalculator({
                 <Label htmlFor="calc-target">Target final score (out of 30)</Label>
                 <span className="text-xs text-ink-muted tabular-nums">Up to 2 decimals</span>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 min-w-0">
                 <Input
                   id="calc-target"
                   inputMode="decimal"
@@ -605,7 +605,7 @@ export function MarksCalculator({
                   onChange={(e) => setTarget(e.target.value)}
                   aria-invalid={Boolean(computed.errors.target)}
                   aria-describedby={computed.errors.target ? "calc-target-err" : undefined}
-                  className="w-28 tabular-nums font-medium"
+                  className="w-24 sm:w-28 shrink-0 tabular-nums font-medium"
                   placeholder="25.00"
                 />
                 <input
@@ -620,7 +620,7 @@ export function MarksCalculator({
                   }
                   onChange={(e) => setTarget(e.target.value)}
                   aria-label="Target final score slider"
-                  className="h-2 flex-1 accent-[var(--primary)] cursor-pointer"
+                  className="h-2 min-w-0 flex-1 accent-[var(--primary)] cursor-pointer"
                 />
               </div>
               {computed.errors.target && (
@@ -890,7 +890,7 @@ export function MarksCalculator({
         </Card>
 
         {/* Results panel */}
-        <div className="lg:col-span-7 space-y-5" aria-live="polite">
+        <div className="min-w-0 lg:col-span-7 space-y-5" aria-live="polite">
           {mode === "known-mid1" ? (
             computed.modeAResult ? (
               <>
@@ -902,7 +902,7 @@ export function MarksCalculator({
                           Minimum Mid-2 required
                         </p>
                         <div className="flex items-baseline gap-2">
-                          <span className="text-5xl font-semibold tracking-tight tabular-nums text-[#22D3EE]">
+                          <span className="text-4xl sm:text-5xl font-semibold tracking-tight tabular-nums text-white">
                             {computed.modeAResult.requiredMid2Total !== null
                               ? `${formatMark(computed.modeAResult.requiredMid2Total)}`
                               : "—"}
@@ -1047,7 +1047,7 @@ export function MarksCalculator({
                             <p className="font-medium text-ink">{step.title}</p>
                             <p className="text-ink-muted">{step.detail}</p>
                             {step.formula && (
-                              <p className="font-mono text-xs rounded-md bg-surface-muted/70 px-2.5 py-1.5 text-ink inline-block">
+                              <p className="font-mono text-xs rounded-md bg-surface-muted/70 px-2.5 py-1.5 text-ink inline-block max-w-full break-words">
                                 {step.formula}
                               </p>
                             )}

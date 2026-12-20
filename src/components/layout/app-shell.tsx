@@ -74,7 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-canvas text-ink">
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex lg:w-60 lg:shrink-0 lg:flex-col border-r border-border bg-surface">
+      <aside className="hidden lg:flex lg:w-52 xl:w-60 lg:shrink-0 lg:flex-col border-r border-border bg-surface">
         <div className="flex h-16 items-center px-5 border-b border-border">
           <Link href="/" className="inline-flex items-center">
             <BrandLogo />
@@ -133,17 +133,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-surface/95 px-4 backdrop-blur-xs lg:px-8">
-          <div className="flex items-center gap-2">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-1.5 sm:gap-3 border-b border-border bg-surface/95 px-2.5 sm:px-4 backdrop-blur-xs lg:px-6 xl:px-8">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-ink lg:hidden"
+              className="inline-flex min-h-[38px] min-w-[38px] sm:min-h-[44px] sm:min-w-[44px] shrink-0 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-ink lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
-            <Link href="/" className="lg:hidden">
+            <Link href="/" className="shrink-0 lg:hidden">
               <BrandLogo compact />
             </Link>
             <span className="hidden lg:inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-muted/60 px-2.5 py-1 text-xs text-ink-muted">
@@ -152,7 +152,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 relative">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 relative">
             <ThemeToggle />
 
             {/* In-app notifications bell */}
@@ -162,7 +162,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={() => setNotifOpen((v) => !v)}
                 aria-label={`Notifications${unreadNotificationCount > 0 ? ` (${unreadNotificationCount} unread)` : ""}`}
                 aria-expanded={notifOpen}
-                className="relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border bg-surface text-ink-muted hover:bg-surface-muted hover:text-ink cursor-pointer"
+                className="relative inline-flex min-h-[38px] min-w-[38px] sm:min-h-[44px] sm:min-w-[44px] items-center justify-center rounded-lg border border-border bg-surface text-ink-muted hover:bg-surface-muted hover:text-ink cursor-pointer"
               >
                 <Bell className="h-4 w-4" aria-hidden="true" />
                 {unreadNotificationCount > 0 && (
@@ -245,7 +245,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <main
           id="main-content"
-          className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 lg:px-8 lg:py-8"
+          className="mx-auto w-full min-w-0 max-w-6xl flex-1 px-3 py-5 sm:px-5 sm:py-6 lg:px-6 xl:px-8 lg:py-8"
         >
           {children}
         </main>

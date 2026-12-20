@@ -144,9 +144,9 @@ export default function PerformancePage() {
                   setTargetInput(e.target.value);
                   setTargetFeedback(null);
                 }}
-                className="min-h-[38px] tabular-nums"
+                className="min-h-[38px] min-w-0 flex-1 tabular-nums"
               />
-              <Button type="submit" size="sm">
+              <Button type="submit" size="sm" className="shrink-0">
                 Save
               </Button>
             </div>
@@ -174,8 +174,8 @@ export default function PerformancePage() {
         <>
           <div className="grid gap-6 lg:grid-cols-2">
             {/* Mid-1 vs Mid-2 Chart */}
-            <Card>
-              <CardHeader className="flex flex-row items-start justify-between gap-2">
+            <Card className="min-w-0">
+              <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
                 <div>
                   <CardTitle>Mid-1 vs Mid-2</CardTitle>
                   <CardDescription>Raw mid totals out of 30 per subject.</CardDescription>
@@ -241,8 +241,8 @@ export default function PerformancePage() {
             </Card>
 
             {/* Current Score vs Target Chart */}
-            <Card>
-              <CardHeader className="flex flex-row items-start justify-between gap-2">
+            <Card className="min-w-0">
+              <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
                 <div>
                   <CardTitle>Current score vs target</CardTitle>
                   <CardDescription>Weighted final score (or provisional Mid-1) vs target.</CardDescription>
@@ -307,8 +307,8 @@ export default function PerformancePage() {
           </div>
 
           {/* Progress over time */}
-          <Card>
-            <CardHeader className="flex flex-row items-start justify-between gap-2">
+          <Card className="min-w-0">
+            <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
               <div>
                 <CardTitle>Progress over time</CardTitle>
                 <CardDescription>Recorded from saved marks snapshots in this browser.</CardDescription>

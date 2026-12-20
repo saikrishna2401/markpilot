@@ -219,7 +219,7 @@ function SubjectDetailContent() {
       <form onSubmit={handleSave} className="space-y-5">
         <div className="grid gap-5 md:grid-cols-2">
           {/* Mid-1 Card */}
-          <Card>
+          <Card className="min-w-0">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle>Mid-1</CardTitle>
@@ -306,7 +306,7 @@ function SubjectDetailContent() {
           </Card>
 
           {/* Mid-2 Card */}
-          <Card>
+          <Card className="min-w-0">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle>Mid-2</CardTitle>

@@ -32,7 +32,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             aria-label={`Use ${label.toLowerCase()} theme`}
             aria-pressed={active}
             className={cn(
-              "inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md px-2 text-xs font-medium transition-colors",
+              "inline-flex min-h-[30px] min-w-[28px] sm:min-h-[34px] sm:min-w-[34px] items-center justify-center rounded-md px-1.5 sm:px-2 text-xs font-medium transition-colors",
               active
                 ? "bg-surface text-ink shadow-xs"
                 : "text-ink-muted hover:text-ink",

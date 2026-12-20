@@ -36,7 +36,7 @@ export function WeightedResultStrip({
         <div className="h-full bg-brand-gradient" style={{ width: "80%" }} />
         <div className="h-full bg-accent" style={{ width: "20%" }} />
       </div>
-      <div className="grid grid-cols-3 gap-2 text-xs tabular-nums">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs tabular-nums">
         <div>
           <p className="text-ink-muted">
             {higherMid === "equal" ? "Equal (80%)" : `${higherName} (80%)`}
@@ -53,7 +53,7 @@ export function WeightedResultStrip({
             {formatMark(lowerValue)} × 0.2 = {formatScore(lowerValue * 0.2)}
           </p>
         </div>
-        <div className="text-right">
+        <div className="sm:text-right">
           <p className="text-ink-muted">Weighted final</p>
           <p className="font-semibold text-accent-ink">{formatScore(finalScore)}/30</p>
         </div>
