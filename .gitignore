@@ -11,5 +11,3 @@ test-results/
 next-env.d.ts
 .DS_Store
 Thumbs.db
-supabase/.temp/
-supabase/.branches/

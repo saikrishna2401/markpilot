@@ -4,7 +4,6 @@
 - MarkPilot is deployed as a **fully static website** (`output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }`).
 - No Supabase project, Docker container, database server, authentication screen, API key, or `.env.local` file is required.
 - All user data (`settings`, `subjects`, `snapshots`, `calculations`, `notifications`) is stored in browser `localStorage` under `markpilot-data-v1`. Data stays on the current browser and is **not synced across devices**.
-- Existing `supabase/` SQL migration and RLS test files from the initial full-stack phase were left untouched on disk and are **not linked, pushed, or imported** by the application.
 - Subject detail pages use `/subjects/detail/?id=<uuid>` (query parameter inside a `<Suspense>` boundary) so unlimited user-created subjects work cleanly on any static host without server-side dynamic route resolution.
 
 ## Calculation Engine & Precision
