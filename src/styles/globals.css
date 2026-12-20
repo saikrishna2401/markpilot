@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-tint: var(--primary-tint);
+  --color-secondary: var(--secondary);
+  --color-secondary-tint: var(--secondary-tint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-tint: var(--accent-tint);
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-tint: var(--warning-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+  --color-focus: var(--focus);
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  /* Light Theme — Warm Drafting Paper, Kiln Terracotta & Architectural Slate */
+  --canvas: #f6f2e9;
+  --surface: #fffdf9;
+  --surface-muted: #ede7db;
+  --ink: #1f2120;
+  --ink-muted: #595c5a;
+  --border: #d8d2c5;
+  --primary: #b84a32;
+  --primary-hover: #9a3b27;
+  --primary-tint: #f6e7e3;
+  --secondary: #2c3e4c;
+  --secondary-tint: #e8ecef;
+  --accent: #2c3e4c;
+  --accent-ink: #2c3e4c;
+  --accent-tint: #e8ecef;
+  --success: #4b6b53;
+  --success-tint: #ebf1ec;
+  --warning: #c89238;
+  --warning-ink: #1f2120;
+  --warning-tint: #f9f0de;
+  --danger: #9e2f2b;
+  --danger-tint: #f8e6e5;
+  --focus: #2c3e4c;
+  --gradient-brand: linear-gradient(135deg, #b84a32 0%, #9a3b27 100%);
+  --shadow-card: 0 1px 2px rgba(31, 33, 32, 0.04), 0 4px 16px -6px rgba(44, 62, 76, 0.08);
+  --shadow-card-hover: 0 4px 20px -6px rgba(44, 62, 76, 0.14);
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark Theme — Charred Brick & Oiled Slate */
+  --canvas: #181a19;
+  --surface: #222524;
+  --surface-muted: #2a2e2c;
+  --ink: #ebe6dc;
+  --ink-muted: #a39b90;
+  --border: #363b38;
+  --primary: #d45b42;
+  --primary-hover: #e06f57;
+  --primary-tint: #33231f;
+  --secondary: #384b58;
+  --secondary-tint: #212d35;
+  --accent: #384b58;
+  --accent-ink: #a8becc;
+  --accent-tint: #212d35;
+  --success: #5e8967;
+  --success-tint: #172119;
+  --warning: #d89e3b;
+  --warning-ink: #d89e3b;
+  --warning-tint: #2d2517;
+  --danger: #e06c65;
+  --danger-tint: #331f1e;
+  --focus: #384b58;
+  --gradient-brand: linear-gradient(135deg, #c24f37 0%, #9e3d29 100%);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 8px 28px -8px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-brand-gradient {
+  background-image: var(--gradient-brand);
+}
+
+.text-brand-gradient {
+  background-image: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-elevated {
+  box-shadow: var(--shadow-card);
+}
+
+.card-elevated-hover {
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.card-elevated-hover:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Visible, accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Prevent mobile zoom on input focus */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
