@@ -149,7 +149,13 @@ export default function SubjectsPage() {
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => setBulkOpen(true)}>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setBulkError(null);
+              setBulkOpen(true);
+            }}
+          >
             <ListPlus className="h-4 w-4" aria-hidden="true" />
             Bulk add
           </Button>

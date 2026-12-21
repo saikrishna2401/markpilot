@@ -23,6 +23,12 @@ export function Dialog({
   const descId = React.useId();
   const containerRef = React.useRef<HTMLDivElement>(null);
   const previousFocusRef = React.useRef<HTMLElement | null>(null);
+  const onCloseRef = React.useRef(onClose);
+
+  // Keep the latest onClose callback without re-running the open/focus effect on every render.
+  React.useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -31,17 +37,22 @@ export function Dialog({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Focus first interactive element inside dialog
-    const focusTimer = window.setTimeout(() => {
-      const focusable = containerRef.current?.querySelector<HTMLElement>(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+    // Move focus once on open: prefer the first form field, otherwise fall back to the first focusable control.
+    const rafId = window.requestAnimationFrame(() => {
+      const container = containerRef.current;
+      if (!container || container.contains(document.activeElement)) return;
+      const preferred = container.querySelector<HTMLElement>(
+        'input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled])',
       );
-      focusable?.focus();
-    }, 10);
+      const fallback = container.querySelector<HTMLElement>(
+        'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+      );
+      (preferred ?? fallback)?.focus();
+    });
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (e.key === "Tab" && containerRef.current) {
@@ -63,12 +74,12 @@ export function Dialog({
 
     document.addEventListener("keydown", handleKeyDown);
     return () => {
-      window.clearTimeout(focusTimer);
+      window.cancelAnimationFrame(rafId);
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = prevOverflow;
       previousFocusRef.current?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 

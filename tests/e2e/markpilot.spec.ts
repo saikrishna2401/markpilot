@@ -166,6 +166,88 @@ test.describe("MarkPilot static app", () => {
     expect(consoleErrors).toEqual([]);
   });
 
+  test("keeps keyboard focus inside subject dialog inputs while typing slowly and quickly", async ({
+    page,
+  }) => {
+    await page.goto("/subjects/");
+
+    // 1. Open Add subject dialog and verify initial focus is the name input, not Close (×)
+    await page.getByRole("button", { name: "Add subject" }).click();
+    const nameInput = page.getByLabel("Subject name");
+    const closeBtn = page.getByRole("button", { name: "Close dialog" });
+    await expect(nameInput).toBeFocused();
+    await expect(closeBtn).not.toBeFocused();
+
+    // 2. Type slowly (longer than old 10ms timeout) and verify focus stays in input
+    await page.keyboard.type("Discrete ", { delay: 40 });
+    await expect(nameInput).toBeFocused();
+    await expect(closeBtn).not.toBeFocused();
+
+    // 3. Type quickly and verify complete value
+    await page.keyboard.type("Mathematics", { delay: 0 });
+    await expect(nameInput).toBeFocused();
+    await expect(nameInput).toHaveValue("Discrete Mathematics");
+
+    // 4. Move intentionally to Target field with click, type, confirm focus stays
+    const targetInput = page.getByLabel("Target final score (out of 30)");
+    await targetInput.click();
+    await targetInput.fill("");
+    await page.keyboard.type("26.5", { delay: 40 });
+    await expect(targetInput).toBeFocused();
+    await expect(targetInput).toHaveValue("26.5");
+
+    // Submit first subject
+    await page.getByRole("dialog").getByRole("button", { name: "Add subject" }).click();
+    await expect(
+      page.locator("a:visible", { hasText: "Discrete Mathematics" }).first(),
+    ).toBeVisible();
+
+    // 5. Add a second subject via Bulk add and verify textarea keeps focus
+    await page.getByRole("button", { name: "Bulk add" }).click();
+    const bulkTextarea = page.getByLabel("Subjects (one per line)");
+    await expect(bulkTextarea).toBeFocused();
+    await page.keyboard.type("Compiler Design", { delay: 40 });
+    await expect(bulkTextarea).toBeFocused();
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("Computer Networks", { delay: 0 });
+    await expect(bulkTextarea).toBeFocused();
+    await page.getByRole("dialog").getByRole("button", { name: "Add subjects" }).click();
+    await expect(
+      page.locator("a:visible", { hasText: "Compiler Design" }).first(),
+    ).toBeVisible();
+
+    // 6. Edit an existing subject name slowly and verify focus never jumps to ×
+    await page.locator('button[aria-label="Edit Discrete Mathematics"]:visible').first().click();
+    await expect(nameInput).toBeFocused();
+    await nameInput.fill("");
+    await page.keyboard.type("Linear Algebra", { delay: 40 });
+    await expect(nameInput).toBeFocused();
+    await expect(nameInput).toHaveValue("Linear Algebra");
+    await page.getByRole("dialog").getByRole("button", { name: "Save changes" }).click();
+    await expect(
+      page.locator("a:visible", { hasText: "Linear Algebra" }).first(),
+    ).toBeVisible();
+
+    // 7. Delete multiple subjects cleanly
+    await page.locator('button[aria-label="Delete Compiler Design"]:visible').first().click();
+    await page.getByRole("dialog").getByRole("button", { name: "Delete subject" }).click();
+    await page.locator('button[aria-label="Delete Computer Networks"]:visible').first().click();
+    await page.getByRole("dialog").getByRole("button", { name: "Delete subject" }).click();
+    await expect(page.locator("a:visible", { hasText: "Compiler Design" })).toHaveCount(0);
+    await expect(page.locator("a:visible", { hasText: "Linear Algebra" }).first()).toBeVisible();
+
+    // 8. Verify Close (×) button still works and Escape still closes the dialog
+    await page.getByRole("button", { name: "Add subject" }).click();
+    await expect(nameInput).toBeFocused();
+    await page.getByRole("button", { name: "Close dialog" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Add subject" }).click();
+    await expect(nameInput).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
   test("has no horizontal overflow and supports dark theme toggle", async ({ page }) => {
     await page.goto("/");
     const overflow = await page.evaluate(
